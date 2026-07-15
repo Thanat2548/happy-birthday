@@ -1,0 +1,286 @@
+@import url('https://fonts.googleapis.com/css2?family=Sriracha&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=K2D:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Itim&display=swap');
+
+
+html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+}
+/* สีพื้นหลังทั้งหมด */
+body {
+    background-color: #6e1010;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cpolygon points='10,20 12,28 20,28 14,33 16,42 10,37 4,42 6,33 0,28 8,28' fill='%23f6d87a'/%3E%3Cpolygon points='60,35 64,45 74,45 68,52 70,62 60,56 50,62 52,52 46,45 56,45' fill='%23fcd98b'/%3E%3Cpolygon points='110,18 114,29 126,29 117,36 120,48 110,41 100,48 103,36 94,29 106,29' fill='%23f7e0b0'/%3E%3Cpolygon points='35,100 39,111 51,111 43,118 46,130 35,123 25,130 28,118 20,111 32,111' fill='%23fdeab2'/%3E%3Cpolygon points='135,115 140,125 153,125 143,132 146,145 135,138 124,145 127,132 118,125 131,125' fill='%23ffe8c6'/%3E%3C/svg%3E"),
+                      radial-gradient(circle at 20% 20%, rgba(218, 0, 0, 0.14), transparent 22%),
+                      radial-gradient(circle at 70% 12%, rgba(255,255,255,0.12), transparent 18%),
+                      radial-gradient(circle at 80% 80%, rgba(255,255,255,0.10), transparent 18%);
+    background-repeat: repeat, no-repeat, no-repeat, no-repeat;
+    background-size: 200px 240px, 160px 160px, 220px 520px, 700px 700px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: #e91a1a;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* รูปภาพ ที่กำลังเคลื่อนไหว่ */
+
+.page {
+    width: min(95vw, 540px);
+    max-width: 540px;
+    padding: clamp(1.2rem, 2.5vw, 2.5rem);
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+}
+/* รูปที่สองที่จะทำงาน */
+.hero-wrapper {
+    width: min(95vw, 540px);
+    max-width: 540px;
+    position: relative;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: clamp(1.2rem, 3vw, 2rem);
+}
+
+.hero-wrapper:focus {
+    /* outline: 3px solid rgba(255, 255, 255, 0.6); */
+    outline-offset: 6px;
+}
+
+.hero-image {
+    max-width: 100%;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    border-radius: 24px;
+    position: relative;
+    z-index: 1;
+    animation: floatImage 5s ease-in-out infinite;
+    transition: transform 0.25s ease;
+}
+
+.hero-wrapper:hover .hero-image {
+    transform: scale(1.01);
+}
+
+.hero-wrapper:active .hero-image {
+    transform: scale(0.98);
+}
+
+.hero-hint {
+    position: absolute;
+    bottom: -2.2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.95rem;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.35);
+    padding: 0.45rem 0.85rem;
+    border-radius: 999px;
+    pointer-events: none;
+}
+
+/* confetti */
+
+.confetti-container {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: visible;
+}
+
+/* Audio toggle button */
+.audio-toggle {
+    position: fixed;
+    left: 12px;
+    top: 12px;
+    z-index: 12000;
+    background: rgba(255,255,255,0.08);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.08);
+    padding: 8px 10px;
+    border-radius: 10px;
+    backdrop-filter: blur(6px);
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.audio-toggle:focus {
+    outline: 2px solid rgba(255,255,255,0.5);
+}
+/* แสดง confetti */
+
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: #ffe066;
+    opacity: 0;
+    border-radius: 3px;
+    animation: burst 1.5s ease-out forwards;
+}
+
+@keyframes burst {
+    0% {
+        opacity: 1;
+        transform: translateY(0) rotate(0deg) scale(1);
+    }
+    80% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-240px) translateX(90px) rotate(720deg) scale(0.85);
+    }
+}
+
+@keyframes floatImage {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+/* ข้อความ และ กล่อง */
+
+.content {
+    width: min(1100%, 1020px);
+    max-width: 1020px;
+    box-sizing: border-box;
+    background: rgba(228, 208, 208, 0.08);
+    border: 1px solid rgba(53, 3, 3, 0.15);
+    backdrop-filter: blur(12px);
+    border-radius: 20px;
+    padding: clamp(1.2rem, 2.5vw, 2rem);
+    text-align: center;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.32);
+    margin-top: -0.8rem;
+    background: rgba(250, 33, 33, 0.65);
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.content.hidden {
+    opacity: 0;
+    transform: translateY(30px);
+    pointer-events: none;
+    height: 0;
+    padding: 0;
+    margin-top: 0;
+    overflow: hidden;
+}
+
+.content.show {
+    opacity: 1;
+    transform: translateY(-12px);
+    height: auto;
+    padding: 1.6rem 1.6rem 1.8rem;
+    margin-top: -0.8rem;
+}
+
+.content p {
+    margin: 0 auto;
+    max-width: 170ch;
+    line-height: 1.65;
+    font-size: clamp(1rem, 2.4vw, 1.15rem);
+}
+
+@media (max-width: 900px) {
+    body {
+        padding: 0 0.5rem 1rem;
+    }
+    .hero-wrapper {
+        margin-bottom: 1.2rem;
+    }
+    .hero-image {
+        border-radius: 18px;
+    }
+    .hero-hint {
+        bottom: -1.9rem;
+        font-size: 0.9rem;
+    }
+    .content {
+        width: min(90vw, 1120px);
+        margin: 0 auto;
+        padding: 1.1rem 1rem 1.2rem;
+        border-radius: 18px;
+    }
+    .content.show {
+        transform: translateY(-8px);
+    }
+    h1 {
+        font-size: clamp(1.8rem, 9vw, 2.8rem);
+    }
+    .content p {
+        max-width: 46ch;
+    }
+    /* .page {
+        width: min(92vw, 100%);
+        padding: clamp(1rem, 3vw, 1.8rem);
+    }
+    .audio-toggle {
+        left: 10px;
+        top: 10px;
+        font-size: 16px;
+        padding: 7px 9px;
+    } */
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 0 0.5rem 1rem;
+    }
+    .hero-wrapper {
+        margin-bottom: 1.2rem;
+    }
+    .hero-image {
+        border-radius: 18px;
+    }
+    .hero-hint {
+        bottom: -1.9rem;
+        font-size: 0.9rem;
+    }
+    .content {
+        width: min(80vw, 520px);
+        margin: 0 auto;
+        padding: 1.1rem 1rem 1.2rem;
+        border-radius: 18px;
+    }
+    .content.show {
+        transform: translateY(-8px);
+    }
+    h1 {
+        font-size: clamp(1.8rem, 9vw, 2.8rem);
+    }
+    .content p {
+        max-width: 46ch;
+    }
+}
+
+
+h1 {
+    margin: 0 0 1rem;
+    font-family: "Mali", cursive;
+    font-size: clamp(2rem, 1vw, 5rem);
+    letter-spacing: 0.08em;
+    color: #faa716;
+}
+
+p {
+    margin: 0;
+    font-family: "Itim", cursive;
+    font-size: 1.2rem;
+    line-height: 1.7;
+    color: #f7e4c4;
+}
+

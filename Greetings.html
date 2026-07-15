@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Greetings</title>
+    <link rel="stylesheet" href="Greetings.css">
+</head>
+<body>
+    <button id="audioToggle" class="audio-toggle" aria-pressed="false" title="ปิด/เปิดเสียง">🔈</button>
+    <audio id="bgAudio" loop preload="auto" src="song/instagram reel.wav"></audio>
+    <div class="page">
+        <div class="hero-wrapper" id="heroButton" role="button" tabindex="0">
+            <img class="hero-image" id="heroImage" src="https://i.postimg.cc/PxL1bW3F/dad883c9-3e85-4fe0-aae1-b8fd2252418b-Photoroom.png" alt="Greeting image">
+            
+        </div>
+        <div class="confetti-container" id="confettiContainer" aria-hidden="true"></div>
+        <div class="content hidden" id="messageBox">
+            <h1>Suk San Wan Koet Na Kub Wunsen mee kwam suk mak mak na  </h1>
+            <p>ถึงแม้ว่าพวกเราจะยังไม่เคยมีโอกาสได้เจอหน้ากันจริงๆ และรู้จักกันผ่านหน้าจอเท่านั้น แต่สำหรับผมแล้ว การได้รู้จักคุณวุ้นเส้นเป็นเรื่องที่ดีมากๆเลย
+
+จำได้ว่าคุณเคยบอกว่า "วันเกิดก็เป็นแค่วันธรรมดาวันหนึ่ง" ตอนที่ได้ยินแบบนั้น ผมก็แอบคิดอยู่ในใจนะว่า ถ้างั้นทำไมไม่ลองทำให้วันธรรมดาวันนี้ ให้เป็นวันพิเศษขึ้นมาล่า~
+
+ผมเลยตั้งใจทำของขวัญ ขึ้นมาให้วุ้นเส้นโดยเฉพาะเลยในวันเกิดปีนี้ อาจจะไม่ได้เป็นของขวัญที่ใหญ่มาก แต่ทำให้ด้วยใจ อยากให้มันเป็นรอยยิ้มเล็กๆน้อยๆของคุณวุ้นเส้นในวันเกิดปีนี้นะครับ
+
+ผมขอให้ปีนี้เป็นปีที่อ่อนโยนกับคุณนะครับ ขอให้มีแต่เรื่องดี ๆ เข้ามาในชีวิต ขอให้สุขภาพแข็งแรง ยิ้มได้บ่อยๆ เจอผู้คนที่จริงใจ และมีความสุขกับเรื่องเล็กๆ ในทุกวัน
+
+ถ้าวันไหนเหนื่อย ก็ขอให้ผ่านมันไปได้อย่างเข้มแข็ง ถ้าวันไหนท้อ ก็ขอให้มีใครสักคนคอยอยู่ข้างๆ และถ้าวันไหนมีความสุข ก็ขอให้ความสุขนั้นอยู่กับคุณนานๆ
+
+ขอบคุณนะครับที่ทำให้ผมได้รู้จักคุณ ถึงเราจะยังไม่เคยเจอกัน แต่ผมก็รู้สึกดีใจทุกครั้งที่ได้คุยกับคุณนะครับคุณวุ้นเส้น
+
+สุดท้ายนี้ ขอให้รอยยิ้มของวุ้นเส้นในปีนี้ มีมากกว่าคราบน้ำตา ขอให้หัวใจของคุณอบอุ่นกว่าทุกปีที่ผ่านมา และขอให้วันเกิดปีนี้ ไม่ใช่แค่ "วันธรรมดาวันหนึ่ง" แต่เป็นวันที่คุณได้รับรู้ว่า มีคนคนหนึ่งตั้งใจทำวันนี้ให้พิเศษขึ้น เพื่อคุณโดยเฉพาะ
+
+สุขสันต์วันเกิดอีกครั้งนะครับ วุ้นเส้น </p>
+        </div>
+    </div>
+    <script>
+        // Audio toggle and play-once behavior tied to the surprise
+        const audioToggle = document.getElementById('audioToggle');
+        const bgAudio = document.getElementById('bgAudio');
+
+        // ensure audio will play only once when triggered
+        if (bgAudio) bgAudio.loop = false;
+        if (bgAudio) { bgAudio.muted = true; bgAudio.pause(); }
+
+        function updateAudioButton() {
+            if (!audioToggle || !bgAudio) return;
+            if (bgAudio.muted || bgAudio.paused) {
+                audioToggle.textContent = '🔈';
+                audioToggle.setAttribute('aria-pressed', 'false');
+            } else {
+                audioToggle.textContent = '🔊';
+                audioToggle.setAttribute('aria-pressed', 'true');
+            }
+        }
+
+        audioToggle.addEventListener('click', () => {
+            if (!bgAudio) return;
+            // if audio is paused or muted, start playback once from the start
+            if (bgAudio.paused || bgAudio.muted) {
+                bgAudio.currentTime = 0;
+                bgAudio.muted = false;
+                bgAudio.play().catch(()=>{});
+            } else {
+                // mute (we keep it single-play so pause isn't necessary)
+                bgAudio.muted = true;
+            }
+            updateAudioButton();
+        });
+
+        const heroButton = document.getElementById('heroButton');
+        const heroImage = document.getElementById('heroImage');
+        const messageBox = document.getElementById('messageBox');
+        const confettiContainer = document.getElementById('confettiContainer');
+        let clicked = false;
+
+        function createConfetti() {
+            confettiContainer.innerHTML = '';
+            for (let i = 0; i < 18; i++) {
+                const confetti = document.createElement('span');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 80 + 10 + '%';
+                confetti.style.background = ['#ffe066', '#ff6b6b', '#6bcB77', '#4d96ff', '#f2a365'][Math.floor(Math.random() * 5)];
+                confetti.style.animationDelay = Math.random() * 0.5 + 's';
+                confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+                confettiContainer.appendChild(confetti);
+            }
+        }
+
+        function showSurprise() {
+            if (clicked) return;
+            clicked = true;
+            // play audio once from start (if available)
+            if (bgAudio) {
+                bgAudio.currentTime = 0;
+                bgAudio.muted = false;
+                bgAudio.play().catch(()=>{});
+                updateAudioButton();
+            }
+            heroImage.src = 'https://i.postimg.cc/xjkHJ3B2/Gemini-Generated-Image-n52qqfn52qqfn52q-Photoroom.png';
+            messageBox.classList.remove('hidden');
+            messageBox.classList.add('show');
+            createConfetti();
+            setTimeout(() => confettiContainer.innerHTML = '', 2200);
+        }
+
+        heroButton.addEventListener('click', showSurprise);
+        heroButton.addEventListener('keydown', event => {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                showSurprise();
+            }
+        });
+    </script>
+    
+</body>
+</html>
