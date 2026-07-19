@@ -123,7 +123,7 @@ body {
     height: 10px;
     background: #ffe066;
     opacity: 0;
-    border-radius: 3px;
+    border-radius: 100px;
     animation: burst 1.5s ease-out forwards;
 }
 
@@ -193,6 +193,10 @@ body {
     max-width: 170ch;
     line-height: 1.65;
     font-size: clamp(1rem, 2.4vw, 1.15rem);
+    text-align: justify;
+    text-justify: inter-word;
+    white-space: pre-line;
+    font-family: 'K2D', 'Sriracha', 'Itim', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 @media (max-width: 900px) {
