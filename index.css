@@ -35,20 +35,20 @@ body {
 }
 
 .decor-left {
-    left: 3%;
-    top: 10%;
+    left: 15%;
+    top: 13%;
     transform: rotate(-8deg);
 }
 
 .decor-right {
     right: 3%;
-    top: 12%;
+    top: 32%;
     transform: rotate(8deg);
     animation-delay: 0.8s;
 }
 
 .decor-bottom {
-    left: 50%;
+    left: 20%;
     bottom: 6%;
     transform: translateX(-50%) rotate(-3deg);
     animation-delay: 1.2s;
